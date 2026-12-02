@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181714">
+<meta name="description" content="Piva, jídlo a férový účet pro celý stůl.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<title>Pivní účet</title>
+<style>
+:root{color-scheme:dark;--bg:#181714;--panel:#23211d;--surface:#2e2a24;--line:#413a2e;--text:#fff3dc;--muted:#c0ae94;--accent:#fbc56b;--on:#211a10;--hero:#302416;--danger:#ffaea1;--shadow:#0005}
+:root[data-theme=light]{color-scheme:light;--bg:#f8f2e7;--panel:#fffaf0;--surface:#f1e7d5;--line:#d8cab3;--text:#2e251a;--muted:#685947;--accent:#efac42;--on:#211a10;--hero:#f4dfb8;--danger:#9c3128;--shadow:#57442426}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{width:min(100%,720px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));}
+header,.flex,.section-head,.row-main,.steps,.people,.form-actions{display:flex;align-items:center;gap:10px}
+header,.section-head,.row-main{justify-content:space-between}
+header{margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;display:grid;place-items:center;background:var(--accent);color:var(--on);border-radius:14px;font-size:23px}
+h1,h2,h3,p{margin:0}h1{font-size:23px;line-height:1.15;letter-spacing:-.03em}h2{font-size:17px}small,.muted{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--muted)}
+.hero{border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(125deg,var(--hero),var(--panel));box-shadow:0 12px 35px var(--shadow)}
+.hero strong{display:block;font-size:clamp(38px,9vw,62px);line-height:1.14;letter-spacing:-.06em;margin:4px 0 7px;overflow-wrap:anywhere}.bar{height:3px;border-radius:4px;background:var(--accent);width:38px;margin-bottom:12px}
+section{margin-top:23px}.section-head{margin-bottom:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+button{border:1px solid var(--line);background:var(--surface);min-height:44px;padding:8px 13px;border-radius:12px;font-weight:650}button:hover{filter:brightness(1.08)}button.primary,button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on)}
+button.ghost{background:transparent}button.danger{color:var(--danger)}button.icon{min-width:44px;padding:5px}
+.people{overflow-x:auto;padding:3px 1px 5px}.person{flex:0 0 auto;max-width:175px;text-align:left}.person span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person small{color:inherit;opacity:.85}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.catalog button{text-align:left;overflow-wrap:anywhere}.catalog button small{display:block;font-weight:500}.custom{width:100%;margin-top:8px}
+.stack{display:grid;gap:8px}.item{padding:10px 12px}.row-main>div:first-child{min-width:0;overflow-wrap:anywhere}.row-main strong{white-space:nowrap}.steps{justify-content:space-between;margin-top:8px}.steps .flex{gap:7px}.qty{min-width:27px;text-align:center}.end{margin-left:auto}.empty{padding:15px;color:var(--muted)}
+details{margin-top:20px;font-size:13px;color:var(--muted)}summary{cursor:pointer;min-height:38px;padding:8px 0}details p{margin-bottom:8px}a{color:inherit;text-underline-offset:3px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:17px;width:min(460px,calc(100% - 24px));max-height:88dvh;overflow:auto;box-shadow:0 24px 70px #0008}dialog::backdrop{background:#0009}dialog h2{margin-bottom:12px;font-size:21px}
+form label{display:grid;gap:4px;color:var(--muted);margin:9px 0}input,select{width:100%;min-height:45px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{justify-content:flex-end;flex-wrap:wrap;margin-top:17px}.error{color:var(--danger);min-height:1.3em;font-size:13px}#notice{min-height:1.4em;margin-top:10px}.footer{margin:20px 0 2px;display:flex;gap:8px;flex-wrap:wrap}.footer button{flex:1}
+@media(min-width:560px){main{padding-left:26px;padding-right:26px}.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="logo" aria-hidden="true">🍺</div><div><h1>Pivní účet</h1><p class="muted">Piva, jídlo a kdo co platí.</p></div></div>
+<button id="theme" class="ghost" type="button" aria-label="Přepnout barevný režim">☀ Světlý</button>
+</header>
+<div class="hero"><div class="bar"></div><p class="eyebrow">Celý stůl</p><strong id="grand" aria-live="polite">0 Kč</strong><p id="stat" class="muted"></p></div>
+<p id="notice" role="status" class="muted"></p>
+<section><div class="section-head"><h2>U stolu</h2><button id="newPerson" type="button">+ Osoba</button></div><div class="people" id="people" aria-label="Vyber osobu"></div></section>
+<section>
+<div class="section-head"><div><p class="eyebrow">Rychlé přidání</p><h2 id="addFor"></h2></div></div>
+<div class="panel"><div class="catalog" id="catalog"></div><button id="custom" class="custom ghost" type="button">+ Vlastní položka</button></div>
+</section>
+<section>
+<div class="section-head"><h2 id="itemsTitle">Položky</h2><button id="rename" class="ghost" type="button">Upravit osobu</button></div>
+<div id="items" class="stack"></div>
+</section>
+<div class="footer"><button id="share" type="button" class="primary">Sdílet účet</button><button id="reset" type="button" class="ghost danger">Nový účet</button></div>
+<details><summary>Odkud jsou ceny a kam se účet ukládá?</summary>
+<p>Ceny jsou orientační předvolby z malého vzorku pražských lístků, ne oficiální průměr Prahy. Před přidáním můžeš cenu změnit podle skutečné účtenky.</p>
+<p><a href="https://www.seberak.cz/restaurace/" target="_blank" rel="noopener">Šeberák</a> · <a href="https://www.uhoumra.cz/" target="_blank" rel="noopener">U Houmra</a> · <a href="https://tankovnakarlin.cz/" target="_blank" rel="noopener">Tankovna Karlín</a> · <a href="https://restaurace-u-pejsu.webnode.page/napojovy-listek/" target="_blank" rel="noopener">U Pejšů</a> · <a href="https://www.clubtroja.cz/menu/n%C3%A1pojov%C3%BD-l%C3%ADstek" target="_blank" rel="noopener">Club Troja</a> · <a href="https://nabrezance.cz/jidelni-listek" target="_blank" rel="noopener">Na Břežance</a> · <a href="https://uholanu.cz/jidelni-listek/" target="_blank" rel="noopener">U Holanů</a> · <a href="https://www.tophotel.cz/files/hotel/downloads/Pivnice_menu_CZ__1.pdf" target="_blank" rel="noopener">TOP HOTEL</a> · <a href="https://www.restauracecisterna.cz/jidelni-listek/" target="_blank" rel="noopener">Cisterna</a></p>
+<p>Účet se ukládá jen do tohoto prohlížeče nebo nainstalované webové aplikace. Mezi zařízeními se nesynchronizuje. Pro zálohu použij „Sdílet účet“; vymazáním dat prohlížeče o rozepsaný účet můžeš přijít.</p></details>
+</main>
+<dialog id="entry"><form id="entryForm">
+<h2 id="entryTitle">Přidat položku</h2>
+<label>Název / značka<input id="label" maxlength="70" required placeholder="Např. Plzeň 0,5 l"></label>
+<label>Typ<select id="kind"><option value="beer">Pivo</option><option value="food">Jídlo</option><option value="other">Ostatní</option></select></label>
+<div class="grid"><label>Cena za kus (Kč)<input id="price" inputmode="decimal" required placeholder="69"></label>
+<label>Počet kusů<input id="amount" type="number" min="1" max="999" step="1" required></label></div>
+<p class="muted" id="entryTotal"></p><p class="error" id="entryError" role="alert"></p>
+<div class="form-actions"><button type="button" class="ghost" data-close="entry">Zrušit</button><button id="saveEntry" type="submit" class="primary">Přidat</button></div>
+</form></dialog>
+<dialog id="personDialog"><form id="personForm"><h2 id="personTitle">Přidat osobu</h2>
+<label>Jméno nebo přezdívka<input id="personName" maxlength="36" required placeholder="Třeba Kuba"></label>
+<div class="form-actions"><button id="deletePerson" type="button" class="ghost danger">Odebrat osobu</button><button type="button" class="ghost" data-close="personDialog">Zrušit</button><button class="primary" type="submit">Uložit</button></div></form></dialog>
+<dialog id="summary"><form method="dialog"><h2>Účet ke sdílení</h2><textarea id="billText" rows="9" readonly style="width:100%;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea><div class="form-actions"><button>Zavřít</button></div></form></dialog>
+<script>
+'use strict';
+const presets=[
+ {label:'Plzeň 0,5 l',price:6900,kind:'beer'},
+ {label:'Radegast 12° 0,5 l',price:5000,kind:'beer'},
+ {label:'Birell 0,5 l',price:5800,kind:'other'},
+ {label:'Řízek s bramborami',price:23000,kind:'food'},
+ {label:'Smažák s přílohou',price:23000,kind:'food'},
+ {label:'Tatarák s topinkami',price:27000,kind:'food'}
+];
+const $=id=>document.getElementById(id);
+const key='pivni-ucet:v1';
+const fmt=new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:2});
+const money=cents=>fmt.format(cents/100)+' Kč';
+const toCents=value=>{
+ const s=String(value).trim().replace(',','.');
+ if(!/^\d{1,5}(\.\d{1,2})?$/.test(s)) return null;
+ const [whole,dec='']=s.split('.');
+ return Number(whole)*100+Number((dec+'00').slice(0,2));
+};
+const lineTotal=x=>x.price*x.qty;
+const subtotal=p=>p.items.reduce((s,x)=>s+lineTotal(x),0);
+const total=people=>people.reduce((s,p)=>s+subtotal(p),0);
+const fresh=()=>({theme:'dark',active:1,serial:1,people:[{id:1,name:'Já',items:[]}]});
+let state=fresh();
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.people?.length)state=saved}catch{}
+let edit=null,editPerson=false;
+function current(){return state.people.find(p=>p.id===state.active)||state.people[0]}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{$('notice').textContent='Prohlížeč účet neuložil. Před zavřením ho můžeš sdílet jako text.';return false}}
+function element(tag,txt='',cls=''){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+function button(txt,action,cls='',label){const b=element('button',txt,cls);b.type='button';b.addEventListener('click',action);if(label)b.setAttribute('aria-label',label);return b}
+function render(){
+ document.documentElement.dataset.theme=state.theme;
+ document.querySelector('meta[name=theme-color]').content=state.theme==='dark'?'#181714':'#f8f2e7';
+ $('theme').textContent=state.theme==='dark'?'☀ Světlý':'☾ Tmavý';
+ $('grand').textContent=money(total(state.people));
+ const count=state.people.flatMap(p=>p.items).filter(x=>x.kind==='beer').reduce((n,x)=>n+x.qty,0);
+ $('stat').textContent='Osob: '+state.people.length+'  ·  Piv: '+count;
+ const p=current();
+ $('people').replaceChildren(...state.people.map(who=>{
+   const b=button('',()=>{state.active=who.id;draw()},'person');
+   b.setAttribute('aria-pressed',String(p.id===who.id));
+   b.append(element('span',who.name),element('small',money(subtotal(who))));return b
+ }));
+ $('addFor').textContent='Na účet: '+p.name;
+ $('itemsTitle').textContent=p.name+' · '+money(subtotal(p));
+ $('items').replaceChildren(...(p.items.length?p.items.map(item=>{
+   const row=element('div','','panel item'), head=element('div','','row-main'), info=element('div');
+   info.append(element('h3',item.label),element('p',money(item.price)+' / ks','muted'));
+   head.append(info,element('strong',money(lineTotal(item))));
+   const actions=element('div','','steps'), step=element('div','','flex');
+   step.append(button('−',()=>{if(item.qty>1){item.qty--;draw()}},'icon','Ubrat kus: '+item.label),element('span',String(item.qty),'qty'),button('+',()=>{if(item.qty<999){item.qty++;draw()}},'icon','Přidat kus: '+item.label));
+   step.firstChild.disabled=item.qty<=1; step.lastChild.disabled=item.qty>=999;
+   actions.append(step,button('Upravit',()=>openEntry(item,item.id),'ghost end','Upravit: '+item.label),button('×',()=>{p.items=p.items.filter(x=>x.id!==item.id);draw()},'ghost danger icon','Smazat: '+item.label));
+   row.append(head,actions);return row
+ }):[element('p','Zatím nic. Přidej pivo nebo jídlo výše.','panel empty')]));
+}
+function draw(){render();persist()}
+function updateEntryTotal(){const cents=toCents($('price').value),q=Number($('amount').value);$('entryTotal').textContent=cents!==null&&Number.isInteger(q)&&q>0&&q<=999?'Za položku: '+money(cents*q):''}
+function openEntry(obj={},id=null){
+ edit=id;$('entryTitle').textContent=id?'Upravit položku':'Přidat: '+current().name;
+ $('label').value=obj.label||'';$('kind').value=obj.kind||'beer';$('price').value=obj.price===undefined?'':String(obj.price/100).replace('.',',');$('amount').value=obj.qty||1;
+ $('saveEntry').textContent=id?'Uložit':'Přidat';$('entryError').textContent='';updateEntryTotal();$('entry').showModal()
+}
+function openPerson(change){
+ editPerson=change;$('personTitle').textContent=change?'Upravit osobu':'Přidat osobu';
+ $('personName').value=change?current().name:'';$('deletePerson').hidden=!change||state.people.length<2;$('personDialog').showModal()
+}
+$('entryForm').addEventListener('submit',e=>{
+ e.preventDefault();const p=current(),label=$('label').value.trim(),price=toCents($('price').value),qty=Number($('amount').value);
+ if(!label||price===null||!Number.isInteger(qty)||qty<1||qty>999){$('entryError').textContent='Zadej název, platnou cenu a počet 1 až 999.';return}
+ const values={label,price,qty,kind:$('kind').value};
+ if(edit){Object.assign(p.items.find(x=>x.id===edit),values)}
+ else{
+  const match=p.items.find(x=>x.label===label&&x.price===price&&x.kind===values.kind&&x.qty+qty<=999);
+  if(match)match.qty+=qty;else p.items.push({id:++state.serial,...values});
+ }
+ $('entry').close();draw()
+});
+$('personForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('personName').value.trim();if(!name)return;
+ if(editPerson)current().name=name;else{const id=++state.serial;state.people.push({id,name,items:[]});state.active=id}
+ $('personDialog').close();draw()
+});
+$('deletePerson').onclick=()=>{const p=current();if(state.people.length<2)return;if(p.items.length&&!confirm('Odebrat osobu i všechny její položky?'))return;state.people=state.people.filter(x=>x.id!==p.id);state.active=state.people[0].id;$('personDialog').close();draw()};
+$('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';draw()};
+$('newPerson').onclick=()=>openPerson(false);$('rename').onclick=()=>openPerson(true);
+$('custom').onclick=()=>openEntry();
+$('catalog').replaceChildren(...presets.map(x=>{const b=button('',()=>openEntry(x));b.append(element('span',x.label),element('small',money(x.price)+' / ks'));return b}));
+['price','amount'].forEach(id=>$(id).addEventListener('input',updateEntryTotal));
+document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$(x.dataset.close).close());
+$('share').onclick=async()=>{
+ const text='Pivní účet\nCelkem: '+money(total(state.people))+'\n\n'+state.people.map(p=>p.name+' — '+money(subtotal(p))+'\n'+p.items.map(x=>x.qty+'× '+x.label+' — '+money(lineTotal(x))).join('\n')).join('\n\n');
+ if(typeof navigator.share==='function'){try{await navigator.share({title:'Pivní účet',text});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.clipboard){try{await navigator.clipboard.writeText(text);$('notice').textContent='Účet je zkopírovaný.';return}catch{}}
+ $('billText').value=text;$('summary').showModal();$('billText').select()
+};
+$('reset').onclick=()=>{if(!confirm('Začít nový účet? Aktuální osoby a položky se smažou.'))return;state={...fresh(),theme:state.theme};$('notice').textContent='Nový účet je připravený.';draw()};
+draw();
+if(window.isSecureContext&&location.protocol!=='file:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
